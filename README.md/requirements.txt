@@ -1,0 +1,124 @@
+# Heart Disease Prediction Project
+
+## 📌 Project Overview
+This project aims to predict whether a patient is likely to develop heart disease based on clinical and demographic features.  
+The dataset is taken from the **UCI Machine Learning Repository (ID: 45)**.  
+We applied **data preprocessing, feature scaling, model training, and deployment** steps using Python and scikit-learn.
+
+---
+
+## 📂 Project Structure
+
+
+│── data/
+│ ├── heart_disease.csv
+│── notebooks/
+│ ├── 01_data_preprocessing.ipynb
+│ ├── 02_pca_analysis.ipynb
+│ ├── 03_feature_selection.ipynb
+│ ├── 04_supervised_learning.ipynb
+│ ├── 05_unsupervised_learning.ipynb
+│ ├── 06_hyperparameter_tuning.ipynb
+│── models/
+│ ├── final_model.pkl
+│── results/
+│ ├── evaluation_metrics.txt
+│── README.md
+│── requirements.txt
+│── .gitignore
+
+---
+
+## 📊 Dataset Description
+The dataset contains 303 samples of patient data with 14 features plus the target variable.
+
+### Features
+| Feature | Description | Example Values |
+|---------|-------------|----------------|
+| **age** | Age of the patient in years | 29, 45, 60 |
+| **sex** | Gender (1 = male, 0 = female) | 1 |
+| **cp** | Chest pain type (0 = typical angina, 1 = atypical angina, 2 = non-anginal pain, 3 = asymptomatic) | 2 |
+| **trestbps** | Resting blood pressure (mm Hg) | 120, 140 |
+| **chol** | Serum cholesterol (mg/dl) | 240, 300 |
+| **fbs** | Fasting blood sugar > 120 mg/dl (1 = true, 0 = false) | 0 |
+| **restecg** | Resting electrocardiographic results (0 = normal, 1 = ST-T abnormality, 2 = left ventricular hypertrophy) | 1 |
+| **thalach** | Maximum heart rate achieved | 150, 170 |
+| **exang** | Exercise induced angina (1 = yes, 0 = no) | 0 |
+| **oldpeak** | ST depression induced by exercise relative to rest | 1.5, 2.0 |
+| **slope** | Slope of the peak exercise ST segment (0 = upsloping, 1 = flat, 2 = downsloping) | 1 |
+| **ca** | Number of major vessels colored by fluoroscopy (0–3) | 0 |
+| **thal** | Thalassemia (1 = normal, 2 = fixed defect, 3 = reversible defect) | 2 |
+
+  Target
+- **1 = Heart disease present**  
+- **0 = No heart disease**
+
+---
+
+  Methodology
+
+ 1. Data Loading
+- The dataset is imported directly using `ucimlrepo.fetch_ucirepo(id=45)`.
+
+ 2. Data Preprocessing
+- **Missing values:** Handled using `SimpleImputer(strategy="mean")`.
+- **Feature scaling:** Standardized using `StandardScaler` so that features are on the same scale.
+- **Train/Test split:** 80% training, 20% testing with `train_test_split`.
+
+ 3. Model Selection
+- We used **Logistic Regression** as the baseline classifier because:
+  - It is interpretable and widely used in medical prediction tasks.
+  - It works well for binary classification.
+
+ 4. Pipeline
+To ensure reproducibility, we created a pipeline that combines:
+- Imputation
+- Feature scaling
+- Logistic Regression classifier  
+
+This allows any new patient data to go through preprocessing and prediction in one step.
+
+ 5. Model Training
+- The pipeline was trained on the training dataset.
+- Hyperparameter: `max_iter=1000` to ensure convergence.
+
+ 6. Model Evaluation
+- Evaluated on the test set using metrics like accuracy, precision, recall, and F1-score.  
+- (Metrics can be included here if already calculated.)
+
+---
+
+  Model Export & Deployment
+1. The trained pipeline is saved using **joblib**:
+
+
+-Explore the Notebooks
+
+Open Jupyter Notebook and run files inside notebooks/ to see data exploration, preprocessing, and training.
+
+ -Use the Trained Model
+
+Import the .pkl file and use it to predict new patient data.
+
+
+📌 Key Tools & Libraries
+Pandas → Data handling
+
+scikit-learn → Preprocessing, model building, pipeline
+
+Joblib → Model export
+
+Jupyter Notebook → Step-by-step documentation
+
+✅ Deliverables
+Trained model (heart_model.pkl)
+
+Jupyter notebooks for each step (preprocessing, training, evaluation)
+
+Scripts for modular preprocessing
+
+README.md (this file) with full documentation
+
+requirements.txt to reproduce the environment
+
+
